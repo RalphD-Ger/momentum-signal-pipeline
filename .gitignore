@@ -1,0 +1,22 @@
+# Python & Environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Generated Data & Artifacts
+data/raw/
+data/processed/
+models/
+
+# C++ Build (later)
+inference/build/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Personal Project Documentation
+*.docx

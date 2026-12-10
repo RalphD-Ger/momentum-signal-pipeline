@@ -1,0 +1,8 @@
+data:
+  universe: [AAPL, MSFT, NVDA, SAP.DE]
+  interval: 1d
+  start: "2018-01-01"
+  end: null
+  auto_adjust: true
+  cache_dir: data/raw
+  refresh: false
