@@ -47,7 +47,7 @@ def fetch_universe(config_path: str = "config/pipeline.yaml") -> dict[str, pd.Da
         # cache-file exists and no refresh option -> do not download data again
         if cache_file.exists() and not cfg["refresh"]:
             df = pd.read_parquet(cache_file)
-            print(f"[CACHE] {ticker}: {len(df)} Zeilen geladen")
+            print(f"[CACHE] {ticker}: {len(df)} Rows loaded")
         else:
             raw = yf.download(
                 ticker,
@@ -59,7 +59,7 @@ def fetch_universe(config_path: str = "config/pipeline.yaml") -> dict[str, pd.Da
             )
             df = normalize_ohlcv(raw)
             df.to_parquet(cache_file)
-            print(f"[FETCH] {ticker}: {len(df)} Zeilen gespeichert -> {cache_file}")
+            print(f"[FETCH] {ticker}: {len(df)} Rows saved -> {cache_file}")
 
         results[ticker] = df
 
