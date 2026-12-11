@@ -6,3 +6,23 @@ data:
   auto_adjust: true
   cache_dir: data/raw
   refresh: false
+
+# Target-Variable (Predicted by the Model)
+target:
+  horizon: 5
+  type: log_return
+
+# Feature Engineering and Technical Indicators
+features:
+  output_path: data/processed/features.parquet
+  returns:
+    periods: [1, 5, 10]
+  rsi:
+    period: 14
+  macd:
+    fast: 12
+    slow: 26
+    signal: 9
+    normalize: true
+  volatility:
+    window: 20
