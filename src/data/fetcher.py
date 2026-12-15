@@ -54,12 +54,21 @@ def normalize_ohlcv(df: pd.DataFrame, ticker: str, intraday: bool) -> pd.DataFra
     return df
 
 
+def resolve_end(end: str | None, today: date | None = None) -> str:
+    # yfinance treats end as exclusive, so capping at today drops the unfinished bar
+    today = today or date.today()
+    if end is None or date.fromisoformat(end) > today:
+        return today.isoformat()
+    return end
+
+
 def cache_path(cache_dir: Path, ticker: str, cfg: dict) -> Path:
-    # end=None means "up to today", so put the date in the name,
-    # otherwise the cache stays frozen at the first download forever
-    end = cfg["end"] or date.today().isoformat()
+    # end is resolved to a date before this
     adj = "adj" if cfg["auto_adjust"] else "raw"
-    return cache_dir / f"{ticker}_{cfg['interval']}_{adj}_{cfg['start']}_{end}.parquet"
+    return (
+        cache_dir
+        / f"{ticker}_{cfg['interval']}_{adj}_{cfg['start']}_{cfg['end']}.parquet"
+    )
 
 
 def download(ticker: str, cfg: dict) -> pd.DataFrame:
@@ -84,6 +93,7 @@ def fetch_universe(
 ) -> dict[str, pd.DataFrame]:
     with open(config_path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)["data"]
+    cfg = {**cfg, "end": resolve_end(cfg["end"])}
 
     cache_dir = Path(cfg["cache_dir"])
     cache_dir.mkdir(parents=True, exist_ok=True)
